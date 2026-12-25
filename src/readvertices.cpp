@@ -1,23 +1,40 @@
 #include "vertexReader.hpp"
+#include <string>
 
 std::vector<float> loadVertices(const std::string& path) {
     std::ifstream in(path);
     if (!in) {
         eprintln("can not open file: {}",path);
     }
+    
 
     std::vector<float> data;
     std::string line;
-    int lineNo = 0;
+    int lineNo;
     while (std::getline(in, line)) {
         lineNo += 1;
-        // remove comments
-        auto hash = line.find('#');
-        if (hash != std::string::npos) line = line.substr(0, hash);
-
+        // only allow head comments
+        if (line.find("#") == 0) {
+            continue;
+        }
         std::istringstream iss(line);
-        float v;
-        while (iss >> v) data.push_back(v);
+        std::string num;
+        while (iss >> num) {
+            float v = compate(num);
+            data.push_back(v);
+            // println("DEBUG: v = {} line = {}",v,lineNo);
+        }
     }
     return data;
+}
+
+// 暂时性的兼容 f 数据
+float compate(std::string& data) {
+    if (data.empty()) {
+        eprintln("data is empty");
+    }
+    if (data.back() == 'f') {
+        data.pop_back();
+    }
+    return std::stof(data);
 }

@@ -5,10 +5,15 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # --------- find packages && add dependences ----------
-find_package(fmt REQUIRED)
+find_package(fmt QUIET)
 find_package(OpenGL REQUIRED)
 add_subdirectory(dependences/glfw)
-
+if(NOT fmt_FOUND)
+    message(STATUS "System fmt not found, using bundled fmt")
+    add_subdirectory(dependences/fmt)
+    # 如果子目录里的目标名不是 fmt::fmt，需要手动 alias：
+    # add_library(fmt::fmt ALIAS fmt)
+endif()
 # ---------- other part compile into a lib ----------------
 add_library(opengl_exec_core STATIC
     src/readvertices.cpp

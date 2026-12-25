@@ -1,3 +1,5 @@
+#pragma once
+
 #include <cstddef>
 #include <fmt/base.h>
 #include <fmt/core.h>
@@ -35,4 +37,22 @@ void println_impl(
     fmt::print("\n");
 }
 
-#define println(...) println_impl(__FILE__,__LINE__,__VA_ARGS__)
+template <typename... Args>
+void print_impld(
+    fmt::format_string<Args...> fmt_str,
+    Args&&... args
+) {
+    fmt::print(stdout, fmt_str,std::forward<Args>(args)...);
+}
+
+template <typename... Args>
+void println_impl1(
+    fmt::format_string<Args...> fmt_str,
+    Args&&... args
+) {
+    fmt::println(stdout, fmt_str,std::forward<Args>(args)...);
+}
+
+#define info(...) println_impl(__FILE__,__LINE__,__VA_ARGS__)
+#define print(...) print_impld(__VA_ARGS__)
+#define println(...) println_impl1(__VA_ARGS__)

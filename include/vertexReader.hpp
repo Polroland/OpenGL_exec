@@ -7,3 +7,6 @@
 #include "input.hpp"
 
 std::vector<float> loadVertices(const std::string& path);
+
+// tools function
+float compate(std::string& data);

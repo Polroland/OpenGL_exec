@@ -1,5 +1,9 @@
 #include <GLFW/glfw3.h>
+// include files
 #include "input.hpp"
+#include "vertexReader.hpp"
+// other header files
+#include <vector>
 
 GLFWwindow* opengl_init() {
     glfwInit();
@@ -24,6 +28,7 @@ void opengl_settings(GLFWwindow* window);
 int main() {
     GLFWwindow* window = opengl_init();
 
+    std::vector<float> vertices = loadVertices("../res/data/vertexdata.txt");
 
     while (!glfwWindowShouldClose(window)) {
         glClearColor(0.1f, 0.2f, 0.4f, 1.0f);
