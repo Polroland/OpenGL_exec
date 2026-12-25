@@ -7,12 +7,16 @@ data_dir = root_dir.joinpath("res").joinpath("data")
 print(f"[INFO] {data_dir}")
 
 df = pd.read_csv(
-    data_dir.joinpath("vertexdata.txt"),
-    sep=','
+    'data.txt', 
+    sep=r',\s*', 
+    engine='python', 
+    header=None
 )
 
+
 df.to_csv(
-    'output.txt',
-    sep=' ',
-    index=False
+    'out.csv', 
+    sep=' ', 
+    index=False, 
+    header=False
 )
