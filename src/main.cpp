@@ -29,6 +29,7 @@ int main() {
     GLFWwindow* window = opengl_init();
 
     std::vector<float> vertices = loadVertices("../res/data/vertexdata.txt");
+    
 
     while (!glfwWindowShouldClose(window)) {
         glClearColor(0.1f, 0.2f, 0.4f, 1.0f);
